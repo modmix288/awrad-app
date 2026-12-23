@@ -1,0 +1,2641 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أورادي اليومية — متابعة الأوراد والسبحة والمهام</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --bg: #f6f4ee;
+      --bg-elevated: #ffffff;
+      --bg-subtle: #edeae0;
+      --border: #e1dccf;
+      --text: #1c2825;
+      --text-muted: #5e6d68;
+      --primary: #0f5c4d;
+      --primary-hover: #0b473b;
+      --primary-soft: #e4f1ed;
+      --primary-ring: rgba(15, 92, 77, 0.22);
+      --gold: #c1923c;
+      --gold-soft: #fbf4e3;
+      --danger: #b54545;
+      --danger-soft: #f9eaea;
+      --success: #1b7f5a;
+      --success-soft: #e5f5ee;
+      --shadow-sm: 0 2px 8px rgba(20, 38, 32, 0.05);
+      --shadow-md: 0 8px 24px rgba(20, 38, 32, 0.08);
+      --shadow-lg: 0 18px 42px rgba(20, 38, 32, 0.14);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --font-sans: 'Cairo', 'Segoe UI', Tahoma, system-ui, sans-serif;
+      --font-serif: 'Amiri', 'Traditional Arabic', Georgia, serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0e1715;
+      --bg-elevated: #152320;
+      --bg-subtle: #1c2e2a;
+      --border: #263c37;
+      --text: #eaf2ef;
+      --text-muted: #98aca6;
+      --primary: #34a88d;
+      --primary-hover: #42bc9f;
+      --primary-soft: #1a352f;
+      --primary-ring: rgba(52, 168, 141, 0.28);
+      --gold: #e0b45c;
+      --gold-soft: #2e2618;
+      --danger: #e06b6b;
+      --danger-soft: #361e1e;
+      --success: #3bc08f;
+      --success-soft: #163329;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 8px 26px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: transparent;
+    }
+
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 16px 16px 56px;
+    }
+
+    /* Header / Hero */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, #0d4d40 0%, #146a58 60%, #1a7e68 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 22px 22px 20px;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    [data-theme="dark"] .hero {
+      background: linear-gradient(135deg, #0c332b 0%, #12483d 65%, #175c4e 100%);
+      border: 1px solid #244d43;
+    }
+
+    .hero-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.08;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle at 12% 20%, #ffffff 0%, transparent 45%),
+        radial-gradient(circle at 88% 80%, #f0c975 0%, transparent 45%);
+    }
+
+    .hero-svg-bg {
+      position: absolute;
+      left: -20px;
+      top: -20px;
+      width: 210px;
+      height: 210px;
+      opacity: 0.1;
+      pointer-events: none;
+    }
+
+    .hero-top {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+
+    .date-line {
+      font-size: 0.86rem;
+      color: rgba(255, 255, 255, 0.85);
+      margin-top: 2px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .icon-btn-light {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: background 0.2s, transform 0.12s;
+    }
+
+    .icon-btn-light:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .icon-btn-light:active {
+      transform: scale(0.96);
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 12px 14px;
+      backdrop-filter: blur(6px);
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.84);
+      margin-bottom: 4px;
+    }
+
+    .stat-value-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .stat-value {
+      direction: ltr;
+      display: inline-block;
+      font-size: 1.3rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .stat-sub {
+      font-size: 0.8rem;
+      color: #f3d285;
+      font-weight: 700;
+    }
+
+    .hero-progress-track {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      margin-top: 8px;
+      overflow: hidden;
+    }
+
+    .hero-progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #e7be63, #fff0bd);
+      transition: width 0.35s ease;
+    }
+
+    /* Tabs Navigation */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 6px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+
+    .nav-tab {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 10px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-tab:hover {
+      background: var(--bg-subtle);
+      color: var(--text);
+    }
+
+    .nav-tab.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px var(--primary-ring);
+    }
+
+    .tab-badge {
+      direction: ltr;
+      display: inline-block;
+      font-size: 0.72rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .nav-tab.active .tab-badge {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+
+    /* Panels */
+    .panel {
+      display: none;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.18s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .pill-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background: var(--primary);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      box-shadow: 0 4px 12px var(--primary-ring);
+      transition: background 0.18s, transform 0.12s;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--bg-subtle);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 15px;
+      border-radius: 11px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: all 0.18s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-danger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--danger);
+      color: #ffffff;
+      padding: 9px 16px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .btn-ghost {
+      padding: 6px 10px;
+      border-radius: 9px;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-subtle);
+      color: var(--text);
+    }
+
+    .btn-ghost.danger:hover {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .search-input {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 8px 13px;
+      font-size: 0.88rem;
+      min-width: 190px;
+      transition: border-color 0.2s;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-ring);
+    }
+
+    /* Awrad Grid */
+    .awrad-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .werd-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 17px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.2s ease;
+      position: relative;
+    }
+
+    .werd-card:hover {
+      box-shadow: var(--shadow-md);
+      border-color: rgba(15, 92, 77, 0.28);
+    }
+
+    .werd-card.completed {
+      border-color: var(--success);
+      background: linear-gradient(180deg, var(--success-soft) 0%, var(--bg-elevated) 44%);
+    }
+
+    .werd-card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .badge.gold {
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+
+    .badge.done {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .werd-menu-btns {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .icon-sm {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .icon-sm:hover {
+      background: var(--bg-subtle);
+      color: var(--text);
+    }
+
+    .icon-sm.danger:hover {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .werd-text {
+      font-family: var(--font-serif);
+      font-size: 1.38rem;
+      font-weight: 700;
+      line-height: 1.55;
+      color: var(--text);
+    }
+
+    .werd-note {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: -6px;
+    }
+
+    .werd-progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .werd-progress-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      gap: 8px;
+    }
+
+    .werd-progress-meta strong {
+      color: var(--text);
+      font-weight: 800;
+    }
+
+    .progress-track {
+      height: 9px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), #1fa386);
+      transition: width 0.3s ease;
+    }
+
+    .werd-card.completed .progress-fill {
+      background: linear-gradient(90deg, var(--success), #31b884);
+    }
+
+    .werd-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    .quick-inc-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .inc-btn {
+      direction: ltr;
+      padding: 6px 11px;
+      border-radius: 9px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-weight: 700;
+      font-size: 0.85rem;
+      transition: all 0.14s ease;
+      min-width: 40px;
+    }
+
+    .inc-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .inc-btn:active {
+      transform: scale(0.94);
+    }
+
+    .tasbih-open-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.86rem;
+      font-weight: 700;
+      transition: background 0.16s, transform 0.12s;
+    }
+
+    .tasbih-open-btn:hover {
+      background: var(--primary-hover);
+    }
+
+    .tasbih-open-btn:active {
+      transform: scale(0.96);
+    }
+
+    .werd-card.completed .tasbih-open-btn {
+      background: var(--success);
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 42px 20px;
+      background: var(--bg-elevated);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-md);
+      color: var(--text-muted);
+      grid-column: 1 / -1;
+    }
+
+    .empty-state h3 {
+      color: var(--text);
+      margin-bottom: 6px;
+      font-size: 1.05rem;
+    }
+
+    /* General Tasbih Panel */
+    .tasbih-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tasbih-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 16px;
+    }
+
+    .tasbih-phrase-display {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--primary);
+      min-height: 2.3rem;
+      line-height: 1.45;
+    }
+
+    .tasbih-ring-btn {
+      position: relative;
+      width: 248px;
+      height: 248px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 35% 30%, var(--bg-elevated), var(--bg-subtle));
+      box-shadow: var(--shadow-md), inset 0 2px 10px rgba(255,255,255,0.4);
+      user-select: none;
+      transition: transform 0.1s ease;
+      overflow: hidden;
+    }
+
+    [data-theme="dark"] .tasbih-ring-btn {
+      box-shadow: var(--shadow-md), inset 0 2px 12px rgba(255,255,255,0.05);
+    }
+
+    .tasbih-ring-btn:active {
+      transform: scale(0.955);
+    }
+
+    .tasbih-ring-btn svg.ring-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+      pointer-events: none;
+    }
+
+    .ring-bg {
+      fill: none;
+      stroke: var(--border);
+      stroke-width: 11;
+    }
+
+    .ring-fg {
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 11;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.2s ease, stroke 0.2s ease;
+    }
+
+    .ring-fg.done {
+      stroke: var(--success);
+    }
+
+    .tasbih-count-num {
+      font-size: 3.4rem;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      z-index: 2;
+    }
+
+    .tasbih-count-target {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-top: 6px;
+      z-index: 2;
+    }
+
+    .tasbih-tap-hint {
+      font-size: 0.78rem;
+      color: var(--primary);
+      font-weight: 700;
+      margin-top: 6px;
+      z-index: 2;
+    }
+
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: var(--primary-ring);
+      transform: scale(0);
+      animation: rippleAnim 0.45s ease-out;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes rippleAnim {
+      to {
+        transform: scale(4);
+        opacity: 0;
+      }
+    }
+
+    .tasbih-mini-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      width: 100%;
+    }
+
+    .mini-stat {
+      background: var(--bg-subtle);
+      border-radius: 12px;
+      padding: 10px 8px;
+    }
+
+    .mini-stat .k {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .mini-stat .v {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tasbih-actions-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .presets-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .preset-item {
+      text-align: right;
+      padding: 10px 13px;
+      border-radius: 12px;
+      background: var(--bg-subtle);
+      border: 1px solid transparent;
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: all 0.16s ease;
+    }
+
+    .preset-item:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .preset-item.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .target-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .setting-row:last-child {
+      border-bottom: none;
+    }
+
+    .toggle-switch {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--border);
+      transition: background 0.2s;
+      flex-shrink: 0;
+    }
+
+    .toggle-switch.on {
+      background: var(--primary);
+    }
+
+    .toggle-switch::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform 0.2s;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+    }
+
+    .toggle-switch.on::after {
+      transform: translateX(-20px);
+    }
+
+    /* Tasks Panel */
+    .task-form-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+    }
+
+    .task-form-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 0.8fr 0.7fr auto;
+      gap: 10px;
+      align-items: end;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      transition: border-color 0.18s;
+    }
+
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-ring);
+    }
+
+    .tasks-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .task-item {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.18s ease;
+    }
+
+    .task-item.done {
+      opacity: 0.78;
+      background: var(--bg-subtle);
+    }
+
+    .task-checkbox {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      border: 2px solid var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: transparent;
+      color: #fff;
+      transition: all 0.16s ease;
+    }
+
+    .task-item.done .task-checkbox {
+      background: var(--success);
+      border-color: var(--success);
+    }
+
+    .task-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .task-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+      word-break: break-word;
+    }
+
+    .task-item.done .task-title {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .task-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .prio-high { background: var(--danger-soft); color: var(--danger); }
+    .prio-medium { background: var(--gold-soft); color: var(--gold); }
+    .prio-low { background: var(--primary-soft); color: var(--primary); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 20, 17, 0.58);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+      animation: fadeIn 0.16s ease;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 500px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .modal-header h2 {
+      font-size: 1.18rem;
+      font-weight: 800;
+    }
+
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    /* Toast */
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+      width: min(92vw, 380px);
+    }
+
+    .toast {
+      background: #14362e;
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      animation: toastIn 0.2s ease;
+    }
+
+    .toast.success { background: #145c42; }
+    .toast.gold { background: #7d5b1a; }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-subtitle {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 820px) {
+      .awrad-grid {
+        grid-template-columns: 1fr;
+      }
+      .tasbih-layout {
+        grid-template-columns: 1fr;
+      }
+      .task-form-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .task-form-grid .field-title {
+        grid-column: 1 / -1;
+      }
+      .task-form-grid .submit-wrap {
+        grid-column: 1 / -1;
+      }
+      .task-form-grid .submit-wrap button {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 580px) {
+      .container { padding: 10px 10px 44px; }
+      .hero { padding: 16px; border-radius: 18px; }
+      .stats-grid { grid-template-columns: 1fr; gap: 8px; }
+      .nav-tab { font-size: 0.84rem; padding: 10px 6px; gap: 4px; }
+      .nav-tab .tab-text-extra { display: none; }
+      .form-row-2 { grid-template-columns: 1fr; }
+      .tasbih-ring-btn { width: 222px; height: 222px; }
+      .tasbih-count-num { font-size: 3rem; }
+      .search-input { width: 100%; }
+      .toolbar { align-items: stretch; }
+    }
+  </style>
+  <meta name="theme-color" content="#0f5c4d" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+</head>
+<body>
+  <div class="container">
+    <!-- Hero Header -->
+    <header class="hero">
+      <div class="hero-pattern"></div>
+      <svg class="hero-svg-bg" viewBox="0 0 200 200" aria-hidden="true">
+        <g fill="none" stroke="#ffffff" stroke-width="2">
+          <rect x="45" y="45" width="110" height="110" rx="6"/>
+          <rect x="45" y="45" width="110" height="110" rx="6" transform="rotate(45 100 100)"/>
+          <circle cx="100" cy="100" r="36"/>
+          <circle cx="100" cy="100" r="78"/>
+        </g>
+      </svg>
+
+      <div class="hero-top">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+          </div>
+          <div>
+            <h1>أورادي اليومية</h1>
+            <div class="date-line" id="dateDisplay"></div>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <button type="button" class="icon-btn-light" id="btnSoundToggle" title="تشغيل أو كتم الصوت">
+            <span id="soundIcon">🔊</span>
+            <span id="soundLabel">الصوت</span>
+          </button>
+          <button type="button" class="icon-btn-light" id="btnThemeToggle" title="تبديل المظهر">
+            <span id="themeIcon">🌙</span>
+            <span>المظهر</span>
+          </button>
+          <button type="button" class="icon-btn-light" id="btnResetDay" title="تصفير تقدم اليوم">
+            <span>↺</span>
+            <span>يوم جديد</span>
+          </button>
+          <button type="button" class="icon-btn-light" id="btnBackup" title="النسخ الاحتياطي">
+            <span>⇅</span>
+            <span>حفظ</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">إنجاز الأوراد اليوم</div>
+          <div class="stat-value-row">
+            <div class="stat-value" id="statAwradDone">0 / 0</div>
+            <div class="stat-sub" id="statAwradPct">0%</div>
+          </div>
+          <div class="hero-progress-track">
+            <div class="hero-progress-fill" id="statAwradBar" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-label">إجمالي التسبيح اليوم</div>
+          <div class="stat-value-row">
+            <div class="stat-value" id="statTotalTasbih">0</div>
+            <div class="stat-sub">ذِكر</div>
+          </div>
+          <div class="hero-progress-track">
+            <div class="hero-progress-fill" id="statTasbihBar" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-label">المهام اليومية</div>
+          <div class="stat-value-row">
+            <div class="stat-value" id="statTasksDone">0 / 0</div>
+            <div class="stat-sub" id="statTasksPct">0%</div>
+          </div>
+          <div class="hero-progress-track">
+            <div class="hero-progress-fill" id="statTasksBar" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Navigation Tabs -->
+    <nav class="nav-tabs" role="tablist" aria-label="أقسام الموقع">
+      <button type="button" class="nav-tab active" role="tab" aria-selected="true" data-tab="awrad">
+        <span>📿</span>
+        <span>أورادي</span>
+        <span class="tab-badge" id="badgeAwrad">0</span>
+      </button>
+      <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="tasbih">
+        <span>✨</span>
+        <span>السبحة <span class="tab-text-extra">العامة</span></span>
+      </button>
+      <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="tasks">
+        <span>✓</span>
+        <span>مهامي <span class="tab-text-extra">اليومية</span></span>
+        <span class="tab-badge" id="badgeTasks">0</span>
+      </button>
+    </nav>
+
+    <!-- TAB 1: AWRAD -->
+    <section id="panel-awrad" class="panel active" role="tabpanel">
+      <div class="toolbar">
+        <div class="filter-group">
+          <button type="button" class="pill-btn active" data-werd-filter="all">الكل</button>
+          <button type="button" class="pill-btn" data-werd-filter="pending">غير مكتمل</button>
+          <button type="button" class="pill-btn" data-werd-filter="completed">مكتمل</button>
+          <input type="search" id="werdSearch" class="search-input" placeholder="ابحث في أورادك..." aria-label="ابحث في الأوراد" />
+        </div>
+        <button type="button" class="btn-primary" id="btnAddWerd">
+          <span>+</span>
+          <span>إضافة ورد جديد</span>
+        </button>
+      </div>
+
+      <div class="awrad-grid" id="awradGrid"></div>
+    </section>
+
+    <!-- TAB 2: GENERAL TASBIH -->
+    <section id="panel-tasbih" class="panel" role="tabpanel">
+      <div class="tasbih-layout">
+        <div class="card tasbih-center">
+          <div style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+            <span class="badge">السبحة العامة الحرة</span>
+            <span class="muted">اضغط الدائرة أو زر المسافة</span>
+          </div>
+
+          <div class="tasbih-phrase-display" id="genTasbihPhrase">سبحان الله</div>
+
+          <button type="button" class="tasbih-ring-btn" id="genTasbihTapBtn" aria-label="اضغط للتسبيح">
+            <svg class="ring-svg" viewBox="0 0 240 240" aria-hidden="true">
+              <circle class="ring-bg" cx="120" cy="120" r="106"></circle>
+              <circle class="ring-fg" id="genRingFg" cx="120" cy="120" r="106" stroke-dasharray="666" stroke-dashoffset="666"></circle>
+            </svg>
+            <div class="tasbih-count-num" id="genCountDisplay">0</div>
+            <div class="tasbih-count-target" id="genTargetDisplay">الهدف: 33</div>
+            <div class="tasbih-tap-hint">اضغط للذِّكر</div>
+          </button>
+
+          <div class="tasbih-mini-stats">
+            <div class="mini-stat">
+              <div class="k">الدورات المكتملة</div>
+              <div class="v" id="genRoundsDisplay">0</div>
+            </div>
+            <div class="mini-stat">
+              <div class="k">المتبقي في الدورة</div>
+              <div class="v" id="genRemainingDisplay">33</div>
+            </div>
+            <div class="mini-stat">
+              <div class="k">الإجمالي الكلي</div>
+              <div class="v" id="genTotalDisplay">0</div>
+            </div>
+          </div>
+
+          <div class="tasbih-actions-row">
+            <button type="button" class="btn-secondary" id="btnGenMinus"><span dir="ltr">-1</span> تراجع</button>
+            <button type="button" class="btn-secondary" id="btnGenResetCycle">تصفير العداد</button>
+            <button type="button" class="btn-ghost danger" id="btnGenResetAll">تصفير الإجمالي</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-subtitle">اختر الذِّكر أو اكتب ذِكراً مخصصاً</div>
+          <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+            <input type="text" id="genCustomPhrase" class="search-input" style="flex: 1; min-width: 0;" placeholder="اكتب ذِكراً خاصاً..." />
+            <button type="button" class="btn-primary" id="btnApplyCustomPhrase" style="padding: 8px 14px;">تعيين</button>
+          </div>
+
+          <div class="presets-list" id="genPresetsList"></div>
+
+          <div style="margin-top: 18px;">
+            <div class="section-subtitle">عدد التسبيحات في الدورة</div>
+            <div class="target-chips" id="genTargetChips">
+              <button type="button" class="pill-btn" data-target="33">33</button>
+              <button type="button" class="pill-btn" data-target="99">99</button>
+              <button type="button" class="pill-btn" data-target="100">100</button>
+              <button type="button" class="pill-btn" data-target="1000">1000</button>
+              <button type="button" class="pill-btn" data-target="0">مفتوح ∞</button>
+            </div>
+            <div style="display: flex; gap: 8px; margin-top: 10px;">
+              <input type="number" id="genCustomTarget" min="1" class="search-input" style="flex: 1; min-width: 0;" placeholder="أو اكتب عدداً مخصصاً..." />
+              <button type="button" class="btn-secondary" id="btnApplyCustomTarget">تطبيق</button>
+            </div>
+          </div>
+
+          <div style="margin-top: 16px;">
+            <div class="setting-row">
+              <span>صوت النقرة عند التسبيح</span>
+              <button type="button" class="toggle-switch" id="toggleSoundSetting" aria-label="تفعيل صوت النقرة"></button>
+            </div>
+            <div class="setting-row">
+              <span>الاهتزاز (للهاتف)</span>
+              <button type="button" class="toggle-switch" id="toggleVibrateSetting" aria-label="تفعيل الاهتزاز"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: DAILY TASKS -->
+    <section id="panel-tasks" class="panel" role="tabpanel">
+      <div class="task-form-card">
+        <div class="section-subtitle" style="margin-bottom: 10px;">إضافة مهمة جديدة على مدار اليوم</div>
+        <form id="taskForm" class="task-form-grid">
+          <div class="field field-title">
+            <label for="taskTitleInput">المهمة</label>
+            <input type="text" id="taskTitleInput" required placeholder="مثال: قراءة سورة الملك قبل النوم، صدقة اليوم، مكالمة الوالدة..." />
+          </div>
+          <div class="field">
+            <label for="taskPeriodInput">الوقت</label>
+            <select id="taskPeriodInput">
+              <option value="أي وقت">أي وقت</option>
+              <option value="الفجر والصباح">الفجر والصباح</option>
+              <option value="الظهيرة">الظهيرة</option>
+              <option value="المساء">المساء</option>
+              <option value="الليل وقبل النوم">الليل وقبل النوم</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="taskPriorityInput">الأولوية</label>
+            <select id="taskPriorityInput">
+              <option value="متوسطة">متوسطة</option>
+              <option value="عالية">عالية</option>
+              <option value="عادية">عادية</option>
+            </select>
+          </div>
+          <div class="submit-wrap">
+            <button type="submit" class="btn-primary">إضافة المهمة</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-group">
+          <button type="button" class="pill-btn active" data-task-filter="all">الكل</button>
+          <button type="button" class="pill-btn" data-task-filter="pending">متبقية</button>
+          <button type="button" class="pill-btn" data-task-filter="done">مكتملة</button>
+        </div>
+        <button type="button" class="btn-ghost danger" id="btnClearDoneTasks">مسح المهام المكتملة</button>
+      </div>
+
+      <div class="tasks-list" id="tasksList"></div>
+    </section>
+  </div>
+
+  <!-- MODAL: Add / Edit Werd -->
+  <div class="modal-backdrop" id="werdModal" role="dialog" aria-modal="true" aria-labelledby="werdModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="werdModalTitle">إضافة ورد جديد</h2>
+        <button type="button" class="icon-sm" data-close-modal="werdModal" aria-label="إغلاق">✕</button>
+      </div>
+      <form id="werdForm" class="form-stack">
+        <input type="hidden" id="werdEditId" />
+        <div class="field">
+          <label for="werdTitleInput">نص الورد أو الذِّكر</label>
+          <textarea id="werdTitleInput" rows="2" required placeholder="مثال: أستغفر الله العظيم وأتوب إليه"></textarea>
+        </div>
+        <div class="form-row-2">
+          <div class="field">
+            <label for="werdTargetInput">الكمية / العدد المطلوب</label>
+            <input type="number" id="werdTargetInput" min="1" required value="100" />
+          </div>
+          <div class="field">
+            <label for="werdUnitInput">الوحدة</label>
+            <select id="werdUnitInput">
+              <option value="مرة">مرة</option>
+              <option value="صفحة">صفحة</option>
+              <option value="آية">آية</option>
+              <option value="ركعة">ركعة</option>
+              <option value="دقيقة">دقيقة</option>
+              <option value="جزء">جزء</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="field">
+            <label for="werdDoneInput">أنجزت منه حتى الآن</label>
+            <input type="number" id="werdDoneInput" min="0" value="0" />
+          </div>
+          <div class="field">
+            <label for="werdCategoryInput">التصنيف</label>
+            <select id="werdCategoryInput">
+              <option value="استغفار">استغفار</option>
+              <option value="تسبيح وتهليل">تسبيح وتهليل</option>
+              <option value="صلاة على النبي ﷺ">صلاة على النبي ﷺ</option>
+              <option value="قرآن كريم">قرآن كريم</option>
+              <option value="أذكار يومية">أذكار يومية</option>
+              <option value="أدعية">أدعية</option>
+              <option value="أخرى">أخرى</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="field">
+            <label for="werdTimeInput">وقت الورد المفضل</label>
+            <select id="werdTimeInput">
+              <option value="أي وقت">أي وقت</option>
+              <option value="الصباح">الصباح</option>
+              <option value="المساء">المساء</option>
+              <option value="بعد الصلوات">بعد الصلوات</option>
+              <option value="قبل النوم">قبل النوم</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="werdNoteInput">ملاحظة أو فضل (اختياري)</label>
+            <input type="text" id="werdNoteInput" placeholder="مثال: صباحاً ومساءً" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" data-close-modal="werdModal">إلغاء</button>
+          <button type="submit" class="btn-primary">حفظ الورد</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Dedicated Per-Werd Tasbih -->
+  <div class="modal-backdrop" id="werdTasbihModal" role="dialog" aria-modal="true" aria-labelledby="wtTitle">
+    <div class="modal" style="max-width: 440px;">
+      <div class="modal-header">
+        <div class="badges">
+          <span class="badge" id="wtCategory">ورد</span>
+          <span class="badge gold" id="wtTime">أي وقت</span>
+        </div>
+        <button type="button" class="icon-sm" data-close-modal="werdTasbihModal" aria-label="إغلاق">✕</button>
+      </div>
+
+      <div class="tasbih-center">
+        <h2 id="wtTitle" class="tasbih-phrase-display" style="font-size: 1.5rem; margin: 0;"></h2>
+        <div id="wtNote" class="muted" style="margin-top: -10px;"></div>
+
+        <button type="button" class="tasbih-ring-btn" id="wtTapBtn" aria-label="اضغط لحساب الورد">
+          <svg class="ring-svg" viewBox="0 0 240 240" aria-hidden="true">
+            <circle class="ring-bg" cx="120" cy="120" r="106"></circle>
+            <circle class="ring-fg" id="wtRingFg" cx="120" cy="120" r="106" stroke-dasharray="666" stroke-dashoffset="666"></circle>
+          </svg>
+          <div class="tasbih-count-num" id="wtCountDisplay">0</div>
+          <div class="tasbih-count-target" id="wtTargetDisplay">من 100 مرة</div>
+          <div class="tasbih-tap-hint" id="wtHintText">اضغط للذِّكر</div>
+        </button>
+
+        <div class="tasbih-mini-stats">
+          <div class="mini-stat">
+            <div class="k">المتبقي</div>
+            <div class="v" id="wtRemainingDisplay">100</div>
+          </div>
+          <div class="mini-stat">
+            <div class="k">النسبة</div>
+            <div class="v" id="wtPctDisplay">0%</div>
+          </div>
+          <div class="mini-stat">
+            <div class="k">الهدف</div>
+            <div class="v" id="wtGoalDisplay">100</div>
+          </div>
+        </div>
+
+        <div class="tasbih-actions-row">
+          <button type="button" class="btn-secondary" id="btnWtMinus" dir="ltr">-1</button>
+          <button type="button" class="btn-secondary" id="btnWtPlus10" dir="ltr">+10</button>
+          <button type="button" class="btn-secondary" id="btnWtComplete">إتمام الورد</button>
+          <button type="button" class="btn-ghost danger" id="btnWtReset">تصفير</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Confirm Action -->
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal" style="max-width: 400px;">
+      <div class="modal-header">
+        <h2 id="confirmTitle">تأكيد</h2>
+        <button type="button" class="icon-sm" data-close-modal="confirmModal" aria-label="إغلاق">✕</button>
+      </div>
+      <p id="confirmMessage" style="color: var(--text-muted); font-size: 0.94rem; line-height: 1.7;"></p>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" data-close-modal="confirmModal">إلغاء</button>
+        <button type="button" class="btn-danger" id="btnConfirmOk">تأكيد</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Backup Export/Import -->
+  <div class="modal-backdrop" id="backupModal" role="dialog" aria-modal="true" aria-labelledby="backupTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="backupTitle">حفظ واستعادة بياناتك</h2>
+        <button type="button" class="icon-sm" data-close-modal="backupModal" aria-label="إغلاق">✕</button>
+      </div>
+      <p class="muted" style="margin-bottom: 12px;">
+        تُحفظ أورادك ومهامك تلقائياً في متصفحك. يمكنك أيضاً نسخ نسخة احتياطية أو استعادتها في أي وقت.
+      </p>
+      <div class="field">
+        <label for="backupTextarea">بيانات النسخة الاحتياطية (JSON)</label>
+        <textarea id="backupTextarea" rows="6" dir="ltr" style="font-family: monospace; font-size: 0.78rem;"></textarea>
+      </div>
+      <div class="modal-footer" style="justify-content: space-between;">
+        <button type="button" class="btn-secondary" id="btnCopyBackup">نسخ البيانات</button>
+        <div style="display: flex; gap: 8px;">
+          <button type="button" class="btn-secondary" data-close-modal="backupModal">إغلاق</button>
+          <button type="button" class="btn-primary" id="btnImportBackup">استعادة البيانات</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'awrad_daily_app_v1';
+      const RING_CIRCUMFERENCE = 2 * Math.PI * 106; // ~666
+
+      const GEN_PRESETS = [
+        'سبحان الله',
+        'الحمد لله',
+        'الله أكبر',
+        'لا إله إلا الله',
+        'أستغفر الله العظيم',
+        'سبحان الله وبحمده، سبحان الله العظيم',
+        'لا حول ولا قوة إلا بالله',
+        'اللهم صلِّ وسلم على نبينا محمد ﷺ'
+      ];
+
+      function createDefaultState() {
+        return {
+          theme: 'light',
+          soundEnabled: true,
+          vibrateEnabled: true,
+          activeTab: 'awrad',
+          werdFilter: 'all',
+          werdSearch: '',
+          taskFilter: 'all',
+          awrad: [
+            {
+              id: 'w1',
+              title: 'أستغفر الله العظيم وأتوب إليه',
+              target: 100,
+              done: 25,
+              unit: 'مرة',
+              category: 'استغفار',
+              time: 'الصباح',
+              note: 'بعد الفجر أو في أي وقت'
+            },
+            {
+              id: 'w2',
+              title: 'سبحان الله وبحمده، سبحان الله العظيم',
+              target: 100,
+              done: 0,
+              unit: 'مرة',
+              category: 'تسبيح وتهليل',
+              time: 'أي وقت',
+              note: 'كلمتان خفيفتان على اللسان ثقيلتان في الميزان'
+            },
+            {
+              id: 'w3',
+              title: 'اللهم صلِّ وسلم وبارك على نبينا محمد ﷺ',
+              target: 100,
+              done: 100,
+              unit: 'مرة',
+              category: 'صلاة على النبي ﷺ',
+              time: 'أي وقت',
+              note: 'من صلى عليَّ صلاة صلى الله عليه بها عشراً'
+            },
+            {
+              id: 'w4',
+              title: 'قراءة ورد القرآن الكريم',
+              target: 20,
+              done: 4,
+              unit: 'صفحة',
+              category: 'قرآن كريم',
+              time: 'الصباح',
+              note: 'جزء كامل يومياً'
+            },
+            {
+              id: 'w5',
+              title: 'لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير',
+              target: 10,
+              done: 0,
+              unit: 'مرة',
+              category: 'أذكار يومية',
+              time: 'المساء',
+              note: 'من أذكار الصباح والمساء'
+            }
+          ],
+          generalTasbih: {
+            phrase: 'سبحان الله',
+            target: 33,
+            count: 0,
+            rounds: 0,
+            total: 0
+          },
+          tasks: [
+            {
+              id: 't1',
+              title: 'أذكار الصباح كاملة',
+              period: 'الفجر والصباح',
+              priority: 'عالية',
+              done: true
+            },
+            {
+              id: 't2',
+              title: 'صلاة الضحى (ركعتان أو أكثر)',
+              period: 'الفجر والصباح',
+              priority: 'متوسطة',
+              done: false
+            },
+            {
+              id: 't3',
+              title: 'أذكار المساء قبل المغرب',
+              period: 'المساء',
+              priority: 'عالية',
+              done: false
+            },
+            {
+              id: 't4',
+              title: 'قراءة سورة الملك قبل النوم',
+              period: 'الليل وقبل النوم',
+              priority: 'متوسطة',
+              done: false
+            }
+          ]
+        };
+      }
+
+      let state = loadState();
+      let activeWerdTasbihId = null;
+      let confirmCallback = null;
+      let audioCtx = null;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createDefaultState();
+          const parsed = JSON.parse(raw);
+          const def = createDefaultState();
+          return {
+            ...def,
+            ...parsed,
+            awrad: Array.isArray(parsed.awrad) ? parsed.awrad : def.awrad,
+            tasks: Array.isArray(parsed.tasks) ? parsed.tasks : def.tasks,
+            generalTasbih: { ...def.generalTasbih, ...(parsed.generalTasbih || {}) }
+          };
+        } catch (err) {
+          return createDefaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          // Ignore storage quota or sandbox restrictions
+        }
+      }
+
+      function uid(prefix) {
+        return prefix + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      /* Web Audio API gentle tick / completion chime */
+      function playTone(type) {
+        if (!state.soundEnabled) return;
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            audioCtx = new Ctx();
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(function () {});
+          }
+          const now = audioCtx.currentTime;
+          if (type === 'complete') {
+            const freqs = [523.25, 659.25, 783.99];
+            freqs.forEach(function (f, i) {
+              const osc = audioCtx.createOscillator();
+              const gain = audioCtx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(f, now + i * 0.08);
+              gain.gain.setValueAtTime(0.08, now + i * 0.08);
+              gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.08 + 0.38);
+              osc.connect(gain);
+              gain.connect(audioCtx.destination);
+              osc.start(now + i * 0.08);
+              osc.stop(now + i * 0.08 + 0.4);
+            });
+          } else {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(420, now);
+            osc.frequency.exponentialRampToValueAtTime(190, now + 0.045);
+            gain.gain.setValueAtTime(0.055, now);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.05);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.055);
+          }
+        } catch (e) {}
+      }
+
+      function vibrate(ms) {
+        if (!state.vibrateEnabled) return;
+        try {
+          if (navigator && typeof navigator.vibrate === 'function') {
+            navigator.vibrate(ms);
+          }
+        } catch (e) {}
+      }
+
+      function showToast(msg, kind) {
+        const container = document.getElementById('toastContainer');
+        const el = document.createElement('div');
+        el.className = 'toast' + (kind ? ' ' + kind : '');
+        el.textContent = msg;
+        container.appendChild(el);
+        setTimeout(function () {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.25s ease';
+          setTimeout(function () { el.remove(); }, 260);
+        }, 2300);
+      }
+
+      function createRipple(btn, e) {
+        const rect = btn.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height) * 0.38;
+        const ripple = document.createElement('span');
+        ripple.className = 'ripple';
+        ripple.style.width = size + 'px';
+        ripple.style.height = size + 'px';
+        const x = e && typeof e.clientX === 'number' ? e.clientX - rect.left : rect.width / 2;
+        const y = e && typeof e.clientY === 'number' ? e.clientY - rect.top : rect.height / 2;
+        ripple.style.left = (x - size / 2) + 'px';
+        ripple.style.top = (y - size / 2) + 'px';
+        btn.appendChild(ripple);
+        setTimeout(function () { ripple.remove(); }, 460);
+      }
+
+      function openModal(id) {
+        const m = document.getElementById(id);
+        if (m) m.classList.add('open');
+      }
+
+      function closeModal(id) {
+        const m = document.getElementById(id);
+        if (m) m.classList.remove('open');
+        if (id === 'werdTasbihModal') activeWerdTasbihId = null;
+      }
+
+      function openConfirm(title, message, onOk) {
+        document.getElementById('confirmTitle').textContent = title;
+        document.getElementById('confirmMessage').textContent = message;
+        confirmCallback = onOk;
+        openModal('confirmModal');
+      }
+
+      function renderDate() {
+        const now = new Date();
+        let greg = '';
+        let hijri = '';
+        try {
+          greg = new Intl.DateTimeFormat('ar-EG', {
+            weekday: 'long',
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+          }).format(now);
+        } catch (e) {
+          greg = now.toLocaleDateString();
+        }
+        try {
+          hijri = new Intl.DateTimeFormat('ar-SA-u-ca-islamic', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+          }).format(now);
+        } catch (e) {
+          hijri = '';
+        }
+        document.getElementById('dateDisplay').textContent = hijri ? `${greg}  •  ${hijri}` : greg;
+      }
+
+      function applyTheme() {
+        document.documentElement.setAttribute('data-theme', state.theme === 'dark' ? 'dark' : 'light');
+        document.getElementById('themeIcon').textContent = state.theme === 'dark' ? '☀️' : '🌙';
+      }
+
+      function renderSoundSwitches() {
+        document.getElementById('soundIcon').textContent = state.soundEnabled ? '🔊' : '🔇';
+        document.getElementById('soundLabel').textContent = state.soundEnabled ? 'الصوت' : 'مكتوم';
+        document.getElementById('toggleSoundSetting').classList.toggle('on', !!state.soundEnabled);
+        document.getElementById('toggleVibrateSetting').classList.toggle('on', !!state.vibrateEnabled);
+      }
+
+      function renderStats() {
+        const totalAwrad = state.awrad.length;
+        const doneAwrad = state.awrad.filter(function (w) { return w.done >= w.target && w.target > 0; }).length;
+        const awradPct = totalAwrad > 0 ? Math.round((doneAwrad / totalAwrad) * 100) : 0;
+
+        document.getElementById('statAwradDone').textContent = `${doneAwrad} / ${totalAwrad}`;
+        document.getElementById('statAwradPct').textContent = `${awradPct}%`;
+        document.getElementById('statAwradBar').style.width = `${awradPct}%`;
+        document.getElementById('badgeAwrad').textContent = `${doneAwrad}/${totalAwrad}`;
+
+        const awradSum = state.awrad.reduce(function (acc, w) { return acc + (Number(w.done) || 0); }, 0);
+        const awradGoalSum = state.awrad.reduce(function (acc, w) { return acc + (Number(w.target) || 0); }, 0);
+        const totalTasbih = awradSum + (Number(state.generalTasbih.total) || 0);
+        const overallRatio = awradGoalSum > 0 ? Math.min(100, Math.round((awradSum / awradGoalSum) * 100)) : 0;
+
+        document.getElementById('statTotalTasbih').textContent = totalTasbih.toLocaleString('en-US');
+        document.getElementById('statTasbihBar').style.width = `${overallRatio}%`;
+
+        const totalTasks = state.tasks.length;
+        const doneTasks = state.tasks.filter(function (t) { return !!t.done; }).length;
+        const tasksPct = totalTasks > 0 ? Math.round((doneTasks / totalTasks) * 100) : 0;
+
+        document.getElementById('statTasksDone').textContent = `${doneTasks} / ${totalTasks}`;
+        document.getElementById('statTasksPct').textContent = `${tasksPct}%`;
+        document.getElementById('statTasksBar').style.width = `${tasksPct}%`;
+        document.getElementById('badgeTasks').textContent = `${doneTasks}/${totalTasks}`;
+      }
+
+      function renderTabs() {
+        document.querySelectorAll('.nav-tab').forEach(function (btn) {
+          const isActive = btn.dataset.tab === state.activeTab;
+          btn.classList.toggle('active', isActive);
+          btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        });
+        document.querySelectorAll('.panel').forEach(function (p) {
+          p.classList.toggle('active', p.id === 'panel-' + state.activeTab);
+        });
+      }
+
+      function renderAwrad() {
+        const grid = document.getElementById('awradGrid');
+        const q = (state.werdSearch || '').trim().toLowerCase();
+
+        document.querySelectorAll('[data-werd-filter]').forEach(function (b) {
+          b.classList.toggle('active', b.dataset.werdFilter === state.werdFilter);
+        });
+
+        const filtered = state.awrad.filter(function (w) {
+          const isDone = w.done >= w.target && w.target > 0;
+          if (state.werdFilter === 'pending' && isDone) return false;
+          if (state.werdFilter === 'completed' && !isDone) return false;
+          if (q) {
+            const hay = `${w.title} ${w.category} ${w.time} ${w.note || ''}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `
+            <div class="empty-state">
+              <h3>${state.awrad.length === 0 ? 'لا توجد أوراد بعد' : 'لا توجد أوراد مطابقة للبحث أو التصفية'}</h3>
+              <p>${state.awrad.length === 0 ? 'اضغط على "إضافة ورد جديد" لتبدأ بترتيب أورادك اليومية.' : 'جرّب تغيير التصفية أو إضافة ورد جديد.'}</p>
+            </div>
+          `;
+          return;
+        }
+
+        grid.innerHTML = filtered.map(function (w) {
+          const target = Math.max(1, Number(w.target) || 1);
+          const done = Math.max(0, Number(w.done) || 0);
+          const pct = Math.min(100, Math.round((done / target) * 100));
+          const rem = Math.max(0, target - done);
+          const isDone = done >= target;
+
+          return `
+            <article class="werd-card ${isDone ? 'completed' : ''}" data-werd-id="${escapeHtml(w.id)}">
+              <div class="werd-card-header">
+                <div class="badges">
+                  <span class="badge">${escapeHtml(w.category || 'ورد')}</span>
+                  <span class="badge gold">${escapeHtml(w.time || 'أي وقت')}</span>
+                  ${isDone ? '<span class="badge done">✓ مكتمل</span>' : ''}
+                </div>
+                <div class="werd-menu-btns">
+                  <button type="button" class="icon-sm" data-action="edit-werd" data-id="${escapeHtml(w.id)}" title="تعديل الورد" aria-label="تعديل الورد">✎</button>
+                  <button type="button" class="icon-sm danger" data-action="delete-werd" data-id="${escapeHtml(w.id)}" title="حذف الورد" aria-label="حذف الورد">🗑</button>
+                </div>
+              </div>
+
+              <div class="werd-text">${escapeHtml(w.title)}</div>
+              ${w.note ? `<div class="werd-note">${escapeHtml(w.note)}</div>` : ''}
+
+              <div class="werd-progress-wrap">
+                <div class="werd-progress-meta">
+                  <span>أنجزت <strong>${done}</strong> من <strong>${target}</strong> ${escapeHtml(w.unit || 'مرة')}</span>
+                  <span>${isDone ? 'تقبّل الله منك' : `المتبقي: <strong>${rem}</strong>`} (${pct}%)</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width: ${pct}%"></div>
+                </div>
+              </div>
+
+              <div class="werd-controls">
+                <div class="quick-inc-group">
+                  <button type="button" class="inc-btn" data-action="inc-werd" data-delta="-1" data-id="${escapeHtml(w.id)}" title="إنقاص 1">-1</button>
+                  <button type="button" class="inc-btn" data-action="inc-werd" data-delta="1" data-id="${escapeHtml(w.id)}" title="إضافة 1">+1</button>
+                  <button type="button" class="inc-btn" data-action="inc-werd" data-delta="10" data-id="${escapeHtml(w.id)}" title="إضافة 10">+10</button>
+                </div>
+                <button type="button" class="tasbih-open-btn" data-action="open-werd-tasbih" data-id="${escapeHtml(w.id)}">
+                  <span>📿</span>
+                  <span>${isDone ? 'فتح السبحة' : 'السبحة الخاصة'}</span>
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function renderGeneralTasbih() {
+        const gt = state.generalTasbih;
+        const target = Number(gt.target) || 0;
+        const count = Number(gt.count) || 0;
+
+        document.getElementById('genTasbihPhrase').textContent = gt.phrase || 'سبحان الله';
+        document.getElementById('genCountDisplay').textContent = count;
+        document.getElementById('genRoundsDisplay').textContent = gt.rounds || 0;
+        document.getElementById('genTotalDisplay').textContent = (gt.total || 0).toLocaleString('en-US');
+
+        const ring = document.getElementById('genRingFg');
+        ring.setAttribute('stroke-dasharray', String(RING_CIRCUMFERENCE));
+
+        if (target > 0) {
+          document.getElementById('genTargetDisplay').textContent = `الهدف: ${target}`;
+          document.getElementById('genRemainingDisplay').textContent = Math.max(0, target - count);
+          const ratio = Math.min(1, count / target);
+          ring.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - ratio));
+          ring.classList.toggle('done', count >= target);
+        } else {
+          document.getElementById('genTargetDisplay').textContent = 'عدّ مفتوح ∞';
+          document.getElementById('genRemainingDisplay').textContent = '∞';
+          ring.style.strokeDashoffset = String(RING_CIRCUMFERENCE * 0.25);
+          ring.classList.remove('done');
+        }
+
+        const presetsContainer = document.getElementById('genPresetsList');
+        presetsContainer.innerHTML = GEN_PRESETS.map(function (phrase) {
+          const active = gt.phrase === phrase;
+          return `
+            <button type="button" class="preset-item ${active ? 'active' : ''}" data-preset="${escapeHtml(phrase)}">
+              <span>${escapeHtml(phrase)}</span>
+              ${active ? '<span style="font-size:0.85rem;">✓</span>' : ''}
+            </button>
+          `;
+        }).join('');
+
+        document.querySelectorAll('#genTargetChips [data-target]').forEach(function (btn) {
+          btn.classList.toggle('active', Number(btn.dataset.target) === target);
+        });
+      }
+
+      function renderWerdTasbihModal() {
+        if (!activeWerdTasbihId) return;
+        const w = state.awrad.find(function (item) { return item.id === activeWerdTasbihId; });
+        if (!w) {
+          closeModal('werdTasbihModal');
+          return;
+        }
+        const target = Math.max(1, Number(w.target) || 1);
+        const done = Math.max(0, Number(w.done) || 0);
+        const rem = Math.max(0, target - done);
+        const pct = Math.min(100, Math.round((done / target) * 100));
+        const isDone = done >= target;
+
+        document.getElementById('wtCategory').textContent = w.category || 'ورد';
+        document.getElementById('wtTime').textContent = w.time || 'أي وقت';
+        document.getElementById('wtTitle').textContent = w.title;
+        document.getElementById('wtNote').textContent = w.note || '';
+        document.getElementById('wtCountDisplay').textContent = done;
+        document.getElementById('wtTargetDisplay').textContent = `من ${target} ${w.unit || 'مرة'}`;
+        document.getElementById('wtHintText').textContent = isDone ? 'اكتمل الورد ✓' : 'اضغط للذِّكر';
+        document.getElementById('wtRemainingDisplay').textContent = rem;
+        document.getElementById('wtPctDisplay').textContent = `${pct}%`;
+        document.getElementById('wtGoalDisplay').textContent = target;
+
+        const ring = document.getElementById('wtRingFg');
+        ring.setAttribute('stroke-dasharray', String(RING_CIRCUMFERENCE));
+        ring.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - pct / 100));
+        ring.classList.toggle('done', isDone);
+      }
+
+      function renderTasks() {
+        const list = document.getElementById('tasksList');
+        document.querySelectorAll('[data-task-filter]').forEach(function (btn) {
+          btn.classList.toggle('active', btn.dataset.taskFilter === state.taskFilter);
+        });
+
+        const filtered = state.tasks.filter(function (t) {
+          if (state.taskFilter === 'pending' && t.done) return false;
+          if (state.taskFilter === 'done' && !t.done) return false;
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          list.innerHTML = `
+            <div class="empty-state">
+              <h3>${state.tasks.length === 0 ? 'لا توجد مهام مضافة اليوم' : 'لا توجد مهام في هذا القسم'}</h3>
+              <p>أضف مهامك التي تنوي إنجازها على مدار اليوم من النموذج أعلاه.</p>
+            </div>
+          `;
+          return;
+        }
+
+        list.innerHTML = filtered.map(function (t) {
+          const prioClass = t.priority === 'عالية' ? 'prio-high' : (t.priority === 'متوسطة' ? 'prio-medium' : 'prio-low');
+          return `
+            <div class="task-item ${t.done ? 'done' : ''}">
+              <button type="button" class="task-checkbox" data-action="toggle-task" data-id="${escapeHtml(t.id)}" aria-label="${t.done ? 'إلغاء إتمام المهمة' : 'إتمام المهمة'}">
+                ${t.done ? '✓' : ''}
+              </button>
+              <div class="task-body">
+                <div class="task-title">${escapeHtml(t.title)}</div>
+                <div class="task-meta">
+                  <span class="badge gold">${escapeHtml(t.period || 'أي وقت')}</span>
+                  <span class="badge ${prioClass}">أولوية ${escapeHtml(t.priority || 'متوسطة')}</span>
+                </div>
+              </div>
+              <button type="button" class="icon-sm danger" data-action="delete-task" data-id="${escapeHtml(t.id)}" title="حذف المهمة" aria-label="حذف المهمة">🗑</button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderAll() {
+        applyTheme();
+        renderSoundSwitches();
+        renderDate();
+        renderTabs();
+        renderStats();
+        renderAwrad();
+        renderGeneralTasbih();
+        renderTasks();
+        renderWerdTasbihModal();
+      }
+
+      function updateWerdCount(id, delta, fromTap) {
+        const w = state.awrad.find(function (item) { return item.id === id; });
+        if (!w) return;
+        const wasDone = w.done >= w.target;
+        const next = Math.max(0, (Number(w.done) || 0) + delta);
+        w.done = next;
+        const isNowDone = w.done >= w.target;
+
+        if (delta > 0) {
+          if (!wasDone && isNowDone) {
+            playTone('complete');
+            vibrate(90);
+            showToast('ما شاء الله! اكتمل ورد: ' + w.title.slice(0, 32), 'success');
+          } else if (fromTap) {
+            playTone('tick');
+            vibrate(20);
+          }
+        }
+        saveState();
+        renderStats();
+        renderAwrad();
+        renderWerdTasbihModal();
+      }
+
+      function incrementGeneralTasbih(e) {
+        const gt = state.generalTasbih;
+        gt.count = (Number(gt.count) || 0) + 1;
+        gt.total = (Number(gt.total) || 0) + 1;
+
+        const target = Number(gt.target) || 0;
+        if (target > 0 && gt.count >= target) {
+          gt.rounds = (Number(gt.rounds) || 0) + 1;
+          gt.count = 0;
+          playTone('complete');
+          vibrate(100);
+          showToast(`أتممت دورة (${target}) من "${gt.phrase.slice(0, 26)}"`, 'gold');
+        } else {
+          playTone('tick');
+          vibrate(22);
+        }
+
+        if (e) createRipple(document.getElementById('genTasbihTapBtn'), e);
+        saveState();
+        renderStats();
+        renderGeneralTasbih();
+      }
+
+      /* Event Bindings */
+      // Tabs
+      document.querySelectorAll('.nav-tab').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.activeTab = btn.dataset.tab;
+          saveState();
+          renderTabs();
+        });
+      });
+
+      // Theme & Sound
+      document.getElementById('btnThemeToggle').addEventListener('click', function () {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        saveState();
+        applyTheme();
+      });
+
+      function toggleSound() {
+        state.soundEnabled = !state.soundEnabled;
+        saveState();
+        renderSoundSwitches();
+        if (state.soundEnabled) playTone('tick');
+      }
+
+      document.getElementById('btnSoundToggle').addEventListener('click', toggleSound);
+      document.getElementById('toggleSoundSetting').addEventListener('click', toggleSound);
+      document.getElementById('toggleVibrateSetting').addEventListener('click', function () {
+        state.vibrateEnabled = !state.vibrateEnabled;
+        saveState();
+        renderSoundSwitches();
+      });
+
+      // Reset Day
+      document.getElementById('btnResetDay').addEventListener('click', function () {
+        openConfirm(
+          'بداية يوم جديد',
+          'هل تريد تصفير عدادات الأوراد وإلغاء تحديد المهام المكتملة لبدء يوم جديد؟ (ستبقى قائمة الأوراد والمهام كما هي)',
+          function () {
+            state.awrad.forEach(function (w) { w.done = 0; });
+            state.tasks.forEach(function (t) { t.done = false; });
+            state.generalTasbih.count = 0;
+            state.generalTasbih.rounds = 0;
+            state.generalTasbih.total = 0;
+            saveState();
+            renderAll();
+            showToast('تم تصفير اليوم بنجاح، بارك الله في يومك', 'success');
+          }
+        );
+      });
+
+      // Backup Modal
+      document.getElementById('btnBackup').addEventListener('click', function () {
+        document.getElementById('backupTextarea').value = JSON.stringify(state, null, 2);
+        openModal('backupModal');
+      });
+
+      document.getElementById('btnCopyBackup').addEventListener('click', function () {
+        const ta = document.getElementById('backupTextarea');
+        ta.select();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(ta.value)
+            .then(function () { showToast('تم نسخ النسخة الاحتياطية', 'success'); })
+            .catch(function () {
+              try {
+                document.execCommand('copy');
+                showToast('تم نسخ النسخة الاحتياطية', 'success');
+              } catch (e) {
+                showToast('حدد النص وانسخه يدوياً');
+              }
+            });
+        } else {
+          try {
+            document.execCommand('copy');
+            showToast('تم نسخ النسخة الاحتياطية', 'success');
+          } catch (e) {
+            showToast('حدد النص وانسخه يدوياً');
+          }
+        }
+      });
+
+      document.getElementById('btnImportBackup').addEventListener('click', function () {
+        const raw = document.getElementById('backupTextarea').value.trim();
+        try {
+          const parsed = JSON.parse(raw);
+          if (!parsed || !Array.isArray(parsed.awrad) || !Array.isArray(parsed.tasks)) {
+            showToast('صيغة البيانات غير صحيحة');
+            return;
+          }
+          const def = createDefaultState();
+          state = {
+            ...def,
+            ...parsed,
+            generalTasbih: { ...def.generalTasbih, ...(parsed.generalTasbih || {}) }
+          };
+          saveState();
+          closeModal('backupModal');
+          renderAll();
+          showToast('تمت استعادة البيانات بنجاح', 'success');
+        } catch (err) {
+          showToast('تعذر قراءة النص، تأكد أنه JSON صحيح');
+        }
+      });
+
+      // Awrad Filters & Search
+      document.querySelectorAll('[data-werd-filter]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.werdFilter = btn.dataset.werdFilter;
+          renderAwrad();
+        });
+      });
+
+      document.getElementById('werdSearch').addEventListener('input', function (e) {
+        state.werdSearch = e.target.value;
+        renderAwrad();
+      });
+
+      // Add Werd Button
+      document.getElementById('btnAddWerd').addEventListener('click', function () {
+        document.getElementById('werdModalTitle').textContent = 'إضافة ورد جديد';
+        document.getElementById('werdEditId').value = '';
+        document.getElementById('werdTitleInput').value = '';
+        document.getElementById('werdTargetInput').value = '100';
+        document.getElementById('werdUnitInput').value = 'مرة';
+        document.getElementById('werdDoneInput').value = '0';
+        document.getElementById('werdCategoryInput').value = 'استغفار';
+        document.getElementById('werdTimeInput').value = 'أي وقت';
+        document.getElementById('werdNoteInput').value = '';
+        openModal('werdModal');
+      });
+
+      // Save Werd Form
+      document.getElementById('werdForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const id = document.getElementById('werdEditId').value;
+        const title = document.getElementById('werdTitleInput').value.trim();
+        const target = Math.max(1, parseInt(document.getElementById('werdTargetInput').value, 10) || 1);
+        const done = Math.max(0, parseInt(document.getElementById('werdDoneInput').value, 10) || 0);
+        const unit = document.getElementById('werdUnitInput').value;
+        const category = document.getElementById('werdCategoryInput').value;
+        const time = document.getElementById('werdTimeInput').value;
+        const note = document.getElementById('werdNoteInput').value.trim();
+
+        if (!title) return;
+
+        if (id) {
+          const idx = state.awrad.findIndex(function (w) { return w.id === id; });
+          if (idx !== -1) {
+            state.awrad[idx] = { ...state.awrad[idx], title, target, done, unit, category, time, note };
+          }
+          showToast('تم تعديل الورد بنجاح', 'success');
+        } else {
+          state.awrad.unshift({ id: uid('w'), title, target, done, unit, category, time, note });
+          showToast('تمت إضافة الورد إلى قائمتك', 'success');
+        }
+
+        saveState();
+        closeModal('werdModal');
+        renderStats();
+        renderAwrad();
+      });
+
+      // Delegated Clicks on Awrad Grid
+      document.getElementById('awradGrid').addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-action]');
+        if (!btn) return;
+        const action = btn.dataset.action;
+        const id = btn.dataset.id;
+
+        if (action === 'inc-werd') {
+          const delta = parseInt(btn.dataset.delta, 10) || 0;
+          updateWerdCount(id, delta, delta > 0);
+        } else if (action === 'open-werd-tasbih') {
+          activeWerdTasbihId = id;
+          renderWerdTasbihModal();
+          openModal('werdTasbihModal');
+        } else if (action === 'edit-werd') {
+          const w = state.awrad.find(function (item) { return item.id === id; });
+          if (!w) return;
+          document.getElementById('werdModalTitle').textContent = 'تعديل الورد';
+          document.getElementById('werdEditId').value = w.id;
+          document.getElementById('werdTitleInput').value = w.title;
+          document.getElementById('werdTargetInput').value = w.target;
+          document.getElementById('werdUnitInput').value = w.unit || 'مرة';
+          document.getElementById('werdDoneInput').value = w.done || 0;
+          document.getElementById('werdCategoryInput').value = w.category || 'أخرى';
+          document.getElementById('werdTimeInput').value = w.time || 'أي وقت';
+          document.getElementById('werdNoteInput').value = w.note || '';
+          openModal('werdModal');
+        } else if (action === 'delete-werd') {
+          const w = state.awrad.find(function (item) { return item.id === id; });
+          if (!w) return;
+          openConfirm('حذف الورد', `هل تريد حذف "${w.title}" من قائمة أورادك؟`, function () {
+            state.awrad = state.awrad.filter(function (item) { return item.id !== id; });
+            saveState();
+            renderStats();
+            renderAwrad();
+            showToast('تم حذف الورد');
+          });
+        }
+      });
+
+      // Dedicated Per-Werd Tasbih Controls
+      document.getElementById('wtTapBtn').addEventListener('click', function (e) {
+        if (!activeWerdTasbihId) return;
+        createRipple(e.currentTarget, e);
+        updateWerdCount(activeWerdTasbihId, 1, true);
+      });
+
+      document.getElementById('btnWtMinus').addEventListener('click', function () {
+        if (!activeWerdTasbihId) return;
+        updateWerdCount(activeWerdTasbihId, -1, false);
+      });
+
+      document.getElementById('btnWtPlus10').addEventListener('click', function () {
+        if (!activeWerdTasbihId) return;
+        updateWerdCount(activeWerdTasbihId, 10, true);
+      });
+
+      document.getElementById('btnWtComplete').addEventListener('click', function () {
+        if (!activeWerdTasbihId) return;
+        const w = state.awrad.find(function (item) { return item.id === activeWerdTasbihId; });
+        if (!w) return;
+        if (w.done < w.target) {
+          updateWerdCount(w.id, w.target - w.done, true);
+        } else {
+          showToast('هذا الورد مكتمل بالفعل');
+        }
+      });
+
+      document.getElementById('btnWtReset').addEventListener('click', function () {
+        if (!activeWerdTasbihId) return;
+        const w = state.awrad.find(function (item) { return item.id === activeWerdTasbihId; });
+        if (!w) return;
+        w.done = 0;
+        saveState();
+        renderStats();
+        renderAwrad();
+        renderWerdTasbihModal();
+        showToast('تم تصفير عداد هذا الورد');
+      });
+
+      // General Tasbih Controls
+      document.getElementById('genTasbihTapBtn').addEventListener('click', incrementGeneralTasbih);
+
+      document.getElementById('btnGenMinus').addEventListener('click', function () {
+        if (state.generalTasbih.count > 0) {
+          state.generalTasbih.count -= 1;
+          state.generalTasbih.total = Math.max(0, state.generalTasbih.total - 1);
+          saveState();
+          renderStats();
+          renderGeneralTasbih();
+        }
+      });
+
+      document.getElementById('btnGenResetCycle').addEventListener('click', function () {
+        state.generalTasbih.count = 0;
+        saveState();
+        renderGeneralTasbih();
+        showToast('تم تصفير العداد الحالي');
+      });
+
+      document.getElementById('btnGenResetAll').addEventListener('click', function () {
+        openConfirm('تصفير السبحة العامة', 'هل تريد تصفير العداد والدورات والإجمالي في السبحة العامة؟', function () {
+          state.generalTasbih.count = 0;
+          state.generalTasbih.rounds = 0;
+          state.generalTasbih.total = 0;
+          saveState();
+          renderStats();
+          renderGeneralTasbih();
+          showToast('تم تصفير السبحة العامة');
+        });
+      });
+
+      document.getElementById('genPresetsList').addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-preset]');
+        if (!btn) return;
+        state.generalTasbih.phrase = btn.dataset.preset;
+        state.generalTasbih.count = 0;
+        saveState();
+        renderGeneralTasbih();
+      });
+
+      document.getElementById('btnApplyCustomPhrase').addEventListener('click', function () {
+        const val = document.getElementById('genCustomPhrase').value.trim();
+        if (!val) return;
+        state.generalTasbih.phrase = val;
+        state.generalTasbih.count = 0;
+        document.getElementById('genCustomPhrase').value = '';
+        saveState();
+        renderGeneralTasbih();
+        showToast('تم تعيين الذِّكر المخصص');
+      });
+
+      document.getElementById('genTargetChips').addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-target]');
+        if (!btn) return;
+        state.generalTasbih.target = parseInt(btn.dataset.target, 10) || 0;
+        state.generalTasbih.count = 0;
+        saveState();
+        renderGeneralTasbih();
+      });
+
+      document.getElementById('btnApplyCustomTarget').addEventListener('click', function () {
+        const val = parseInt(document.getElementById('genCustomTarget').value, 10);
+        if (!val || val < 1) {
+          showToast('اكتب رقماً صحيحاً أكبر من 0');
+          return;
+        }
+        state.generalTasbih.target = val;
+        state.generalTasbih.count = 0;
+        document.getElementById('genCustomTarget').value = '';
+        saveState();
+        renderGeneralTasbih();
+        showToast(`تم تعيين الهدف إلى ${val}`);
+      });
+
+      // Tasks Controls
+      document.getElementById('taskForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const title = document.getElementById('taskTitleInput').value.trim();
+        if (!title) return;
+        const period = document.getElementById('taskPeriodInput').value;
+        const priority = document.getElementById('taskPriorityInput').value;
+        state.tasks.unshift({
+          id: uid('t'),
+          title,
+          period,
+          priority,
+          done: false
+        });
+        document.getElementById('taskTitleInput').value = '';
+        saveState();
+        renderStats();
+        renderTasks();
+        showToast('تمت إضافة المهمة', 'success');
+      });
+
+      document.querySelectorAll('[data-task-filter]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.taskFilter = btn.dataset.taskFilter;
+          renderTasks();
+        });
+      });
+
+      document.getElementById('tasksList').addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-action]');
+        if (!btn) return;
+        const action = btn.dataset.action;
+        const id = btn.dataset.id;
+
+        if (action === 'toggle-task') {
+          const t = state.tasks.find(function (item) { return item.id === id; });
+          if (!t) return;
+          t.done = !t.done;
+          if (t.done) {
+            playTone('complete');
+            vibrate(45);
+          }
+          saveState();
+          renderStats();
+          renderTasks();
+        } else if (action === 'delete-task') {
+          state.tasks = state.tasks.filter(function (item) { return item.id !== id; });
+          saveState();
+          renderStats();
+          renderTasks();
+          showToast('تم حذف المهمة');
+        }
+      });
+
+      document.getElementById('btnClearDoneTasks').addEventListener('click', function () {
+        const count = state.tasks.filter(function (t) { return t.done; }).length;
+        if (count === 0) {
+          showToast('لا توجد مهام مكتملة لمسحها');
+          return;
+        }
+        openConfirm('مسح المهام المكتملة', `هل تريد حذف ${count} من المهام المكتملة نهائياً؟`, function () {
+          state.tasks = state.tasks.filter(function (t) { return !t.done; });
+          saveState();
+          renderStats();
+          renderTasks();
+          showToast('تم مسح المهام المكتملة');
+        });
+      });
+
+      // Modal Close Handlers
+      document.querySelectorAll('[data-close-modal]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          closeModal(btn.dataset.closeModal);
+        });
+      });
+
+      document.querySelectorAll('.modal-backdrop').forEach(function (backdrop) {
+        backdrop.addEventListener('click', function (e) {
+          if (e.target === backdrop) closeModal(backdrop.id);
+        });
+      });
+
+      document.getElementById('btnConfirmOk').addEventListener('click', function () {
+        const cb = confirmCallback;
+        confirmCallback = null;
+        closeModal('confirmModal');
+        if (typeof cb === 'function') cb();
+      });
+
+      // Keyboard Shortcuts (Space / Enter for active tasbih, Esc to close modals)
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          document.querySelectorAll('.modal-backdrop.open').forEach(function (m) {
+            closeModal(m.id);
+          });
+          return;
+        }
+
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+
+        if (e.code === 'Space') {
+          if (document.getElementById('werdTasbihModal').classList.contains('open') && activeWerdTasbihId) {
+            e.preventDefault();
+            createRipple(document.getElementById('wtTapBtn'));
+            updateWerdCount(activeWerdTasbihId, 1, true);
+          } else if (state.activeTab === 'tasbih' && !document.querySelector('.modal-backdrop.open')) {
+            e.preventDefault();
+            incrementGeneralTasbih();
+          }
+        }
+      });
+
+      // Initialize App
+      renderAll();
+    })();
+  </script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>

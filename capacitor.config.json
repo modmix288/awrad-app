@@ -1,0 +1,10 @@
+{
+  "appId": "com.awrad.daily",
+  "appName": "أورادي اليومية",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#f6f4ee"
+  }
+}
